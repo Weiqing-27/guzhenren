@@ -11,3 +11,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: node --test test/case-timeline.test.js

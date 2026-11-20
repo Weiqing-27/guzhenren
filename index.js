@@ -190,6 +190,7 @@ app.use('/api/blog', blogRoutes);
 app.use('/api', imageRoutes); // 添加图片路由
 app.use('/api', diariesRoutes); // 添加富文本日记路由
 app.use('/api/code-workspaces', codeWorkspaceRoutes);
+app.use('/api/case-timeline', require('./routes/caseTimeline'));
 app.use('/api/tasks', tasksRoutes); // 添加任务路由
 app.use('/api/anyu', anyuRoutes); // 添加安隅APP路由
 app.use('/api', questionsRoutes); // 添加前端面试题路由
