@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-11-23T14:01:01.142642+08:00",
+  "project_ref": "whlskeiukggvjaqgfiry",
+  "environment": "main Production",
+  "migration": "sql/20261123-case-timeline-versions.sql",
+  "migration_sha256": "dd84bc0292e0636b97725199eed0578b3417400f47e2cddcfac156295d425c32",
+  "execution_result": "Supabase SQL Editor: Success. No rows returned",
+  "counts": {
+    "original_records": 2,
+    "version_snapshots": 0,
+    "current_records": 2
+  },
+  "checks": {
+    "versions_rls_enabled": true,
+    "view_security_invoker": true,
+    "history_guards": true,
+    "service_tables_read_only": true,
+    "client_access_denied": true,
+    "rpc_service_only": true,
+    "rpc_secure_search_path": true
+  },
+  "verification_query": "/private/tmp/case-timeline-version-verification.sql",
+  "screenshot": "/Users/renrugu/.codex/visualizations/2026/10/25/01a171a2-0bc2-7ce3-ba28-9e577d4b4bea/case-timeline-version-migration-verified.jpg",
+  "production_frontend_backend_release": "not performed in this operation",
+  "production_test_records_inserted": false
+}

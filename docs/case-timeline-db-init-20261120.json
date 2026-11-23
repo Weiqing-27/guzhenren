@@ -1,0 +1,15 @@
+{
+  "row_count": 0,
+  "smoke_test": "Insert succeeded; UPDATE DELETE TRUNCATE rejected; temporary row rolled back",
+  "anon_select": false,
+  "index_count": 3,
+  "rls_enabled": true,
+  "table_created": true,
+  "service_delete": false,
+  "service_insert": true,
+  "service_select": true,
+  "service_update": false,
+  "service_truncate": false,
+  "append_only_trigger": true,
+  "authenticated_select": false
+}

@@ -1,0 +1,1550 @@
+{
+  "roles": [
+    {
+      "role": "anon",
+      "exists": true,
+      "bypass_rls": false
+    },
+    {
+      "role": "authenticated",
+      "exists": true,
+      "bypass_rls": false
+    },
+    {
+      "role": "service_role",
+      "exists": true,
+      "bypass_rls": true
+    }
+  ],
+  "report": "20261026-production-preflight",
+  "tables": [
+    {
+      "table": "code_workspaces",
+      "exists": false,
+      "columns": [],
+      "is_table": false,
+      "rls_forced": null,
+      "rls_enabled": null,
+      "missing_required_columns": [
+        "revision",
+        "updated_at",
+        "js",
+        "category",
+        "title",
+        "created_at",
+        "id",
+        "css",
+        "html",
+        "user_id"
+      ],
+      "created_by_migration_if_missing": true
+    },
+    {
+      "table": "diaries",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "identity": "d",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "type",
+          "type": "character varying(10)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": false,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "questions",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "title",
+          "type": "character varying(255)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "type",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "difficulty",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "code_template",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "topic",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "reference_answer",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "scoring_rubric",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": false,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "ruankao_attempts",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "question_id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "user_answer",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "is_correct",
+          "type": "boolean",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": true,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "ruankao_checkins",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "checkin_date",
+          "type": "date",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "study_minutes",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": true,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "ruankao_knowledge",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "category",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "title",
+          "type": "character varying(200)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "keywords",
+          "type": "text[]",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "sort_order",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "external_id",
+          "type": "character varying(120)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": true,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "ruankao_notes",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "title",
+          "type": "character varying(200)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "category",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": true,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "ruankao_questions",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "subject",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "chapter",
+          "type": "character varying(100)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "qtype",
+          "type": "character varying(20)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "stem",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "options",
+          "type": "jsonb",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "answer",
+          "type": "character varying(20)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "explanation",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "difficulty",
+          "type": "character varying(20)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "tags",
+          "type": "text[]",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "external_id",
+          "type": "character varying(120)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": true,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "ruankao_wrong_book",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "question_id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "wrong_count",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "last_wrong_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "mastered",
+          "type": "boolean",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": true,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "submissions",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "question_id",
+          "type": "bigint",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "user_code",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "ai_result",
+          "type": "text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "status",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": false,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "task_plans",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "task_id",
+          "type": "integer",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "plan_type",
+          "type": "character varying(20)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "plan_title",
+          "type": "character varying(255)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "plan_description",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "status",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": false,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "tasks",
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "title",
+          "type": "character varying(255)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "category",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "priority",
+          "type": "character varying(20)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "progress",
+          "type": "integer",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "status",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": false,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "users",
+      "exists": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "username",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "email",
+          "type": "character varying(255)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "password_hash",
+          "type": "character varying(255)",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "avatar_url",
+          "type": "text",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "role",
+          "type": "character varying(20)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "first_name",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "last_name",
+          "type": "character varying(50)",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "date_joined",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "last_login",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": false
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "has_default": true
+        }
+      ],
+      "is_table": true,
+      "rls_forced": false,
+      "rls_enabled": false,
+      "missing_required_columns": [],
+      "created_by_migration_if_missing": false
+    },
+    {
+      "table": "web_ai_usage",
+      "exists": false,
+      "columns": [],
+      "is_table": false,
+      "rls_forced": null,
+      "rls_enabled": null,
+      "missing_required_columns": [
+        "minute_used",
+        "minute_start",
+        "action",
+        "quota_date",
+        "daily_used",
+        "user_id"
+      ],
+      "created_by_migration_if_missing": true
+    }
+  ],
+  "read_only": true,
+  "row_counts": [
+    {
+      "table_name": "code_workspaces",
+      "total_rows": null,
+      "ownerless_rows": null,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "diaries",
+      "total_rows": 225,
+      "ownerless_rows": 225,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "questions",
+      "total_rows": 160,
+      "ownerless_rows": null,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "ruankao_attempts",
+      "total_rows": 33,
+      "ownerless_rows": 0,
+      "owners_without_users": 0
+    },
+    {
+      "table_name": "ruankao_checkins",
+      "total_rows": 2,
+      "ownerless_rows": 0,
+      "owners_without_users": 0
+    },
+    {
+      "table_name": "ruankao_knowledge",
+      "total_rows": 195,
+      "ownerless_rows": null,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "ruankao_notes",
+      "total_rows": 0,
+      "ownerless_rows": 0,
+      "owners_without_users": 0
+    },
+    {
+      "table_name": "ruankao_questions",
+      "total_rows": 4546,
+      "ownerless_rows": null,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "ruankao_wrong_book",
+      "total_rows": 19,
+      "ownerless_rows": 0,
+      "owners_without_users": 0
+    },
+    {
+      "table_name": "submissions",
+      "total_rows": 17,
+      "ownerless_rows": 17,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "task_plans",
+      "total_rows": 0,
+      "ownerless_rows": 0,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "tasks",
+      "total_rows": 24,
+      "ownerless_rows": 24,
+      "owners_without_users": 0
+    },
+    {
+      "table_name": "users",
+      "total_rows": 5,
+      "ownerless_rows": null,
+      "owners_without_users": null
+    },
+    {
+      "table_name": "web_ai_usage",
+      "total_rows": null,
+      "ownerless_rows": null,
+      "owners_without_users": null
+    }
+  ],
+  "constraints": [
+    {
+      "name": "diaries_pkey",
+      "type": "p",
+      "table": "diaries",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "questions_difficulty_check",
+      "type": "c",
+      "table": "questions",
+      "validated": true,
+      "definition": "CHECK (((difficulty)::text = ANY ((ARRAY['easy'::character varying, 'medium'::character varying, 'hard'::character varying])::text[])))"
+    },
+    {
+      "name": "questions_pkey",
+      "type": "p",
+      "table": "questions",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "questions_source_check",
+      "type": "c",
+      "table": "questions",
+      "validated": true,
+      "definition": "CHECK ((source = ANY (ARRAY['system'::text, 'ai_generated'::text, 'external'::text, 'user_created'::text])))"
+    },
+    {
+      "name": "questions_type_check",
+      "type": "c",
+      "table": "questions",
+      "validated": true,
+      "definition": "CHECK (((type)::text = ANY ((ARRAY['theory'::character varying, 'coding'::character varying])::text[])))"
+    },
+    {
+      "name": "ruankao_attempts_pkey",
+      "type": "p",
+      "table": "ruankao_attempts",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "ruankao_attempts_question_id_fkey",
+      "type": "f",
+      "table": "ruankao_attempts",
+      "validated": true,
+      "definition": "FOREIGN KEY (question_id) REFERENCES public.ruankao_questions(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "ruankao_checkins_pkey",
+      "type": "p",
+      "table": "ruankao_checkins",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "ruankao_checkins_user_id_checkin_date_key",
+      "type": "u",
+      "table": "ruankao_checkins",
+      "validated": true,
+      "definition": "UNIQUE (user_id, checkin_date)"
+    },
+    {
+      "name": "ruankao_knowledge_external_id_key",
+      "type": "u",
+      "table": "ruankao_knowledge",
+      "validated": true,
+      "definition": "UNIQUE (external_id)"
+    },
+    {
+      "name": "ruankao_knowledge_pkey",
+      "type": "p",
+      "table": "ruankao_knowledge",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "ruankao_notes_pkey",
+      "type": "p",
+      "table": "ruankao_notes",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "ruankao_questions_external_id_key",
+      "type": "u",
+      "table": "ruankao_questions",
+      "validated": true,
+      "definition": "UNIQUE (external_id)"
+    },
+    {
+      "name": "ruankao_questions_pkey",
+      "type": "p",
+      "table": "ruankao_questions",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "ruankao_wrong_book_pkey",
+      "type": "p",
+      "table": "ruankao_wrong_book",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "ruankao_wrong_book_question_id_fkey",
+      "type": "f",
+      "table": "ruankao_wrong_book",
+      "validated": true,
+      "definition": "FOREIGN KEY (question_id) REFERENCES public.ruankao_questions(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "ruankao_wrong_book_user_id_question_id_key",
+      "type": "u",
+      "table": "ruankao_wrong_book",
+      "validated": true,
+      "definition": "UNIQUE (user_id, question_id)"
+    },
+    {
+      "name": "submissions_pkey",
+      "type": "p",
+      "table": "submissions",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "submissions_question_id_fkey",
+      "type": "f",
+      "table": "submissions",
+      "validated": true,
+      "definition": "FOREIGN KEY (question_id) REFERENCES public.questions(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "submissions_status_check",
+      "type": "c",
+      "table": "submissions",
+      "validated": true,
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['正确'::character varying, '错误'::character varying])::text[])))"
+    },
+    {
+      "name": "task_plans_pkey",
+      "type": "p",
+      "table": "task_plans",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "tasks_pkey",
+      "type": "p",
+      "table": "tasks",
+      "validated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "tasks_progress_check",
+      "type": "c",
+      "table": "tasks",
+      "validated": true,
+      "definition": "CHECK (((progress >= 0) AND (progress <= 100)))"
+    },
+    {
+      "name": "users_email_key",
+      "type": "u",
+      "table": "users",
+      "validated": true,
+      "definition": "UNIQUE (email)"
+    },
+    {
+      "name": "users_pkey",
+      "type": "p",
+      "table": "users",
+      "validated": true,
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "name": "users_username_key",
+      "type": "u",
+      "table": "users",
+      "validated": true,
+      "definition": "UNIQUE (username)"
+    }
+  ],
+  "current_access": [
+    {
+      "table_name": "code_workspaces",
+      "anon_table_insert": null,
+      "anon_table_select": null,
+      "service_role_all_crud": null,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "diaries",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "questions",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "ruankao_attempts",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "ruankao_checkins",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "ruankao_knowledge",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "ruankao_notes",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "ruankao_questions",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "ruankao_wrong_book",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "submissions",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "task_plans",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "tasks",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": null
+    },
+    {
+      "table_name": "users",
+      "anon_table_insert": true,
+      "anon_table_select": true,
+      "service_role_all_crud": true,
+      "anon_can_read_password_hash": true
+    },
+    {
+      "table_name": "web_ai_usage",
+      "anon_table_insert": null,
+      "anon_table_select": null,
+      "service_role_all_crud": null,
+      "anon_can_read_password_hash": null
+    }
+  ],
+  "interpretation": [
+    "Resolve schema_blockers and require exactly one nonnull weiqing account before applying owner allocation.",
+    "Missing code_workspaces/web_ai_usage tables are expected before the first migration; an existing incomplete table is not upgraded by CREATE TABLE IF NOT EXISTS.",
+    "Ownerless counts treat a missing user_id column as all existing rows being ownerless; null counts mean the relevant query was unavailable or not applicable.",
+    "Eligible plan counts assume the unique weiqing account check passed; orphan plans and plans linked to another account remain unallocated.",
+    "Nonzero out_of_range_rows can make the owner UPDATE fail after the new score CHECK is installed.",
+    "Review existing foreign keys to auth.users/custom_user; adding a users foreign key does not remove the old one.",
+    "A false service_role_can_nextval means neither USAGE nor UPDATE is available on the sequence, blocking serial inserts even after table grants; service_role must bypass RLS.",
+    "Access is the current state before migration; anon_can_read_password_hash=true indicates the exposure the migration closes.",
+    "This file does not back up data or policy definitions and does not execute any migration."
+  ],
+  "schema_blockers": [],
+  "weiqing_account": {
+    "accounts_with_id": 1,
+    "matching_accounts": 1,
+    "unique_nonnull_account": true
+  },
+  "policy_inventory": [],
+  "submission_score": {
+    "is_numeric": false,
+    "column_type": null,
+    "scored_rows": null,
+    "out_of_range_rows": null
+  },
+  "task_plan_counts": {
+    "orphan_plans": 0,
+    "ownerless_orphan_plans": 0,
+    "eligible_ownerless_plans": 0,
+    "existing_owner_mismatches": 0,
+    "ownerless_plans_with_other_parent_owner": 0
+  },
+  "sequence_permissions": [
+    {
+      "table_name": "code_workspaces",
+      "sequence_name": null,
+      "service_role_usage": null,
+      "service_role_update": null,
+      "service_role_can_nextval": null
+    },
+    {
+      "table_name": "diaries",
+      "sequence_name": "public.diaries_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "questions",
+      "sequence_name": "public.questions_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "ruankao_attempts",
+      "sequence_name": "public.ruankao_attempts_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "ruankao_checkins",
+      "sequence_name": "public.ruankao_checkins_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "ruankao_knowledge",
+      "sequence_name": "public.ruankao_knowledge_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "ruankao_notes",
+      "sequence_name": "public.ruankao_notes_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "ruankao_questions",
+      "sequence_name": "public.ruankao_questions_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "ruankao_wrong_book",
+      "sequence_name": "public.ruankao_wrong_book_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "submissions",
+      "sequence_name": "public.submissions_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "task_plans",
+      "sequence_name": "public.task_plans_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "tasks",
+      "sequence_name": "public.tasks_id_seq",
+      "service_role_usage": true,
+      "service_role_update": true,
+      "service_role_can_nextval": true
+    },
+    {
+      "table_name": "users",
+      "sequence_name": null,
+      "service_role_usage": null,
+      "service_role_update": null,
+      "service_role_can_nextval": null
+    },
+    {
+      "table_name": "web_ai_usage",
+      "sequence_name": null,
+      "service_role_usage": null,
+      "service_role_update": null,
+      "service_role_can_nextval": null
+    }
+  ]
+}
