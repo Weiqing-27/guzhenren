@@ -199,6 +199,9 @@ app.use('/api/resumes', resumesRoutes); // 简历模块
 app.use('/api/ruankao', ruankaoRoutes); // 软考高项复习模块
 app.use('/api/cat-vlog', catVlogRoutes); // 糖宝墨宝猫咪Vlog模块
 app.use('/api', foodMenuRoutes); // 情侣点餐：/api/food/*、/api/order/*
+// ai-lingma-start 2026-12-04 11:01:20 weiqing
+app.use('/api/family-menu', require('./routes/familyMenu'));
+// ai-lingma-end 2026-12-04 11:01:20 weiqing
 app.use('/api/journal', journalRoutes); // 个人日记：独立账号、密文存储、公开/内层空间
 app.use('/api/v1/growth', growthRoutes); // 个人成长系统（自定义 JWT + 服务端所有权过滤）
 app.use('/api/salaries', salaryRoutes); // 薪资管理（自定义 JWT + 按用户隔离）

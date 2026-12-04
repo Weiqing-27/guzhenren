@@ -663,7 +663,9 @@ router.get('/methods', (req, res) => {
         email: true,
         phone: isPhoneDeliveryConfigured(),
         wechat: isWechatLoginConfigured(),
-        emailDelivery: isEmailDeliveryConfigured() || getOtpMode() === 'supabase',
+        // ai-lingma-start 2026-12-04 11:01:20 weiqing
+        emailDelivery: Boolean(isEmailDeliveryConfigured()) || getOtpMode() === 'supabase',
+        // ai-lingma-end 2026-12-04 11:01:20 weiqing
       },
     });
   } catch (error) {
